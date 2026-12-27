@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="422" viewBox="90 24 940 422" role="img" aria-labelledby="title desc">
+<title id="title">Asynchronous mask correction and replay</title>
+<desc id="desc">SAM 2 buffers recent frames per camera. SAM 3 segments frame t0 asynchronously. SAM 2 uses that mask to re-anchor tracking at t0 and replays t1 and t2. SAM 2 then processes the live frame. The policy combines the latest visual observation with proprioception at 50 Hz.</desc>
+<style>
+text{font:15px Arial,Helvetica,sans-serif;fill:#435873;text-anchor:middle}
+.heading{font-weight:bold;font-size:19px;fill:#142a44}
+.slot{font-size:20px;font-weight:bold}
+.live{fill:#007365}.async{fill:#ac480b}.out{fill:#1856bd}
+.label{font-size:14px;font-weight:bold}
+path{fill:none;stroke-width:2}
+</style>
+<defs>
+<marker id="green" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><polygon points="0,0 6,3 0,6" fill="#007365"/></marker>
+<marker id="amber" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><polygon points="0,0 6,3 0,6" fill="#ac480b"/></marker>
+<marker id="blue" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><polygon points="0,0 6,3 0,6" fill="#1856bd"/></marker>
+<marker id="gray" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><polygon points="0,0 6,3 0,6" fill="#62758b"/></marker>
+</defs>
+<!-- Four frame groups. The three oldest frames share one sector. -->
+<g transform="translate(560 250) rotate(-45)" fill="none" stroke-width="68">
+  <circle r="100" pathLength="360" stroke-dasharray="88 272" id="frame2" stroke-dashoffset="-1" stroke="#d9e9ff"/>
+  <circle r="100" pathLength="360" stroke-dasharray="88 272" stroke-dashoffset="-91" stroke="#e9eef5"/>
+  <circle r="100" pathLength="360" stroke-dasharray="88 272" id="anchor" stroke-dashoffset="-181" stroke="#ffe6ce"/>
+  <circle r="100" pathLength="360" stroke-dasharray="88 272" id="frame1" stroke-dashoffset="-271" stroke="#cef3e9"/>
+</g>
+<text x="560" y="246" class="heading">Ring buffer</text>
+<text id="ringStatus" x="560" y="270">Per camera</text>
+<text x="460" y="247" class="slot async">t₀</text>
+<text x="460" y="271" class="async">Anchor</text>
+<text x="560" y="146" class="slot live">t₁</text>
+<text id="label1" x="560" y="169" class="live">Buffered</text>
+<text x="660" y="247" class="slot out">t₂</text>
+<text id="label2" x="660" y="271" class="out">Buffered</text>
+<text x="560" y="346" class="slot">… t₋₁</text>
+<text x="560" y="369">History</text>
+<!-- Clockwise replay from the corrected anchor to the latest frame. -->
+<path id="replay1" d="M415 229 A147 147 0 0 1 543 104" stroke="#007365" marker-end="url(#green)"/>
+<path id="replay2" d="M577 104 A147 147 0 0 1 706 233" stroke="#007365" marker-end="url(#green)"/>
+<path d="M706 267 A147 147 0 0 1 577 396" stroke="#a1b0bf" marker-end="url(#gray)"/>
+<path d="M543 396 A147 147 0 0 1 416 280" stroke="#a1b0bf" marker-end="url(#gray)"/>
+<g class="wide" transform="translate(94 0)">
+<text x="130" y="49" class="heading">Camera frames</text>
+<path id="camera" d="M130 61V94" stroke="#007365" marker-end="url(#green)"/>
+<rect id="tracker" x="4" y="95" width="252" height="112" rx="6" fill="#eefaf6" stroke="#007365"/>
+<text x="130" y="127" class="heading live">SAM 2 · 25 Hz</text>
+<text id="trackerStatus" x="130" y="157">Track and cache live frames</text>
+<text id="trackerDetail" x="130" y="181">while SAM 3 runs</text>
+<path id="write" d="M256 151H386" stroke="#007365" marker-end="url(#green)"/>
+<!-- Anchor request and delayed return -->
+<path id="request" d="M332 244H70V337" stroke="#62758b" marker-end="url(#gray)"/>
+<path id="return" d="M195 337V264H332" stroke="#ac480b" stroke-dasharray="6 4" marker-end="url(#amber)"/>
+<text x="120" y="286">Frame t₀</text>
+<text x="258" y="290" class="label async">Mask for t₀</text>
+<text x="258" y="310" class="async">Delayed</text>
+<rect id="segmenter" x="4" y="338" width="278" height="97" rx="6" fill="#fff7ed" stroke="#ac480b"/>
+<text x="143" y="374" class="heading async">SAM 3 · Asynchronous</text>
+<text id="segmentStatus" x="143" y="405">Segment frame t₀</text>
+</g>
+<g class="wide" transform="translate(-94 0)">
+<rect x="836" y="55" width="280" height="70" rx="6" fill="#eef4ff" stroke="#1856bd"/>
+<text x="976" y="97" class="heading out">Proprioception · 50 Hz</text>
+<path id="proprio" d="M976 125V177" stroke="#1856bd" marker-end="url(#blue)"/>
+<path id="publish" d="M788 250H835" stroke="#1856bd" marker-end="url(#blue)"/>
+<rect id="policy" x="836" y="178" width="280" height="134" rx="6" fill="#eef4ff" stroke="#1856bd"/>
+<text x="976" y="210" class="heading out">Robotic action policy</text>
+<text x="976" y="233" class="heading out">network · 50 Hz</text>
+<text id="policyRead" x="976" y="267">Read the latest completed</text>
+<text id="policyStatus" x="976" y="289">observation</text>
+<path id="command" d="M976 312V364" stroke="#1856bd" marker-end="url(#blue)"/>
+<rect id="shaper" x="836" y="365" width="280" height="70" rx="6" fill="#eef4ff" stroke="#1856bd"/>
+<text x="976" y="407" class="heading out">Robot action shaper</text>
+</g>
+<g id="compact" style="display:none">
+<rect id="mobileSegmenter" x="354" y="-4" width="196" height="75" rx="6" fill="#fff7ed" stroke="#ac480b"/>
+<text x="452" y="24" class="heading async">SAM 3</text>
+<text x="452" y="51" data-copy="segmentStatus"/>
+<rect x="570" y="-4" width="196" height="75" rx="6" fill="#eefaf6" stroke="#007365"/>
+<text x="668" y="24" class="heading live">SAM 2 · 25 Hz</text>
+<text x="668" y="51" data-copy="trackerStatus"/>
+<path id="sendFrame" d="M426 240H370V71" stroke="#62758b" marker-end="url(#gray)"/>
+<path id="sendMask" d="M399 71V258H426" stroke="#ac480b" stroke-dasharray="6 4" marker-end="url(#amber)"/>
+<path id="trackFrame" d="M630 71V141" stroke="#007365" marker-end="url(#green)"/>
+<path id="sendUpdate" d="M694 250H748V529H651" stroke="#1856bd" marker-end="url(#blue)"/>
+<rect x="430" y="414" width="260" height="47" rx="6" fill="#eef4ff" stroke="#1856bd"/>
+<text x="560" y="444" class="heading out">Proprioception · 50 Hz</text>
+<path id="sense" d="M560 461V493" stroke="#1856bd" marker-end="url(#blue)"/>
+<g transform="translate(0 80)">
+<rect x="470" y="414" width="180" height="70" rx="6" fill="#eef4ff" stroke="#1856bd"/>
+<text x="560" y="442" class="heading out">Policy · 50 Hz</text>
+<text x="560" y="468" data-copy="policyStatus"/>
+<text x="706" y="430" class="out">Mask</text>
+<path id="actuate" d="M560 484V516" stroke="#1856bd" marker-end="url(#blue)"/>
+<rect x="450" y="517" width="220" height="46" rx="6" fill="#eef4ff" stroke="#1856bd"/>
+<text x="560" y="546" class="heading out">Robot action shaper</text>
+</g>
+</g>
+</svg>
