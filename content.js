@@ -38,17 +38,17 @@ const infra = {
  diffText:'Both policies were trained with <a href="https://arxiv.org/abs/2611.39503">NablaPO</a> using gradients from my simulator.',
  clothTitle:'Two-Way Coupling with Cloth & Elastic Bodies',
  couplingNote:'performance optimization ongoing',
- clothNote:'NVIDIA RTX 5090 · Single-environment averages over the full trajectory · Aggregate SPS over 60–200 steps after warm-up',
- // benchmark/README.md §1: full rollouts. §2a–c: aggregate throughput at 128 environments.
+ clothNote:'NVIDIA RTX 5090 · Single-environment averages over the full trajectory · Aggregate SPS across parallel environments',
+ // benchmark/README.md §1: full rollouts. §2a–c: aggregate throughput at the listed environment counts.
  clothClips: [
-  ['cloth/fold_robodojo.mp4?v=2','Fold a RoboDojo shirt',['1.71× real time · 5.84 ms/step · dt_frame = 10 ms','1,466.7 SPS · 128 environments'],10410],
-  ['cloth/fold_stack_towels.mp4?v=2','Fold and stack three towels',['2.12× real time · 4.72 ms/step · dt_frame = 10 ms','26,062.5 SPS · 128 environments'],2856],
-  ['cloth/dex_bag_screw.mp4?v=2','Drop a bolt into a cloth bag',['1.57× real time · 2.55 ms/step · dt_frame = 4 ms','9,908.3 SPS · 128 environments'],2015]
+  ['cloth/fold_robodojo.mp4?v=2','Fold a RoboDojo shirt',['4.57× real time · 2.19 ms/step · dt_frame = 10 ms','3,075.6 SPS · 128 environments'],10410],
+  ['cloth/fold_stack_towels.mp4?v=2','Fold and stack three towels',['4.52× real time · 2.21 ms/step · dt_frame = 10 ms','35,333.0 SPS · 128 environments'],2856],
+  ['cloth/dex_bag_screw.mp4?v=3','Drop a bolt into a cloth bag',['2.00× real time · 2.00 ms/step · dt_frame = 4 ms','15,752.0 SPS · 128 environments'],2073]
  ],
  clothComparison: {
   demo:'cloth/newton_vs_ours_compare.mp4',
   demoTitle:'Newton 1.10 (dev) VBD (left) vs. Ours (right)',
-  // benchmark/README.md §3a. Newton's throughput is approximate.
+  // benchmark/README.md §3b. Newton's throughput is approximate.
   benchmark: {
    title:'Cloth Simulation Performance',
    setup:'6,436 vertices per shirt · NVIDIA RTX 6000 Ada · 60 Hz · Newton VBD (default settings)',
